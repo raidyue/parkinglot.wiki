@@ -110,7 +110,7 @@
 }
 ```
 
-# 根据用户用户名获取用户订单
+# 根据用户名获取用户订单
 - GET 请求: [http://xxx.xxx.xxx.xxx:port/api/user/order/'username'/'status']
 - 参数：
     - username:用户名
