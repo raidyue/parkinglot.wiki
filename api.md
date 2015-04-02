@@ -1,4 +1,4 @@
-- [获取用户信息](#user_info)
+- [获取用户信息](#获取用户信息)
 - [添加用户](#user_add)
 - [更新用户信息](#user_update)
 - [根据用户用户名获取用户订单](#get_order_by_user)
@@ -7,7 +7,7 @@
 
 
 
-# 获取用户信息(user_info)
+# 获取用户信息
 - GET 请求：[http://xxx.xxx.xxx.xxx:port/api/user/info/'username']
 - 参数：
     - username:用户名
