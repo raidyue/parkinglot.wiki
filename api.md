@@ -1,4 +1,13 @@
-# 获取用户信息
+- [获取用户信息](#user_info)
+- [添加用户](#user_add)
+- [更新用户信息](#user_update)
+- [根据用户用户名获取用户订单](#get_order_by_user)
+- [添加订单](#order_add)
+- [获取停车场列表](#parkinglot_list)
+
+
+
+# 获取用户信息(user_info)
 - GET 请求：[http://xxx.xxx.xxx.xxx:port/api/user/info/'username']
 - 参数：
     - username:用户名
@@ -27,7 +36,7 @@
 }
 ```
 
-# 添加用户
+# 添加用户(user_add)
 - POST 请求: [http://xxx.xxx.xxx.xxx:port/api/user/new]
 - 参数：
     - username:用户名
@@ -64,7 +73,7 @@
 }
 ```
 
-# 更新用户信息
+# 更新用户信息(user_update)
 - POST 请求: [http://xxx.xxx.xxx.xxx:port/api/user/modification]
 - 参数：
     - username:用户名
@@ -101,7 +110,7 @@
 }
 ```
 
-# 根据用户用户名获取用户订单
+# 根据用户用户名获取用户订单(get_order_by_user)
 - GET 请求: [http://xxx.xxx.xxx.xxx:port/api/user/order/'username'/'status']
 - 参数：
     - username:用户名
@@ -155,7 +164,7 @@
 ```
 
 
-# 添加订单
+# 添加订单(order_add)
 - POST 请求: [http://xxx.xxx.xxx.xxx:port/api/order/new]
 - 参数：
     - username:用户名
@@ -227,3 +236,39 @@
   "data": ""
 }
 ```
+
+# 获取停车场列表(parkinglot_list)
+- GET 请求: [http://xxx.xxx.xxx.xxx:port/api/parkinglots]
+- 参数：
+- 注意：
+- 返回json，结果如下：
+```
+{
+  "msg": "success",
+  "code": 200,
+  "data": [
+    {
+      "city": "hn",
+      "charge": 2,
+      "name": "parkinglot1",
+      "address": "cd"
+    },
+    {
+      "city": "beijing",
+      "charge": 1,
+      "name": "parkinglot2",
+      "address": "beijing"
+    }
+  ]
+}
+```
+
+```
+//没有停车场
+{
+  "msg": "success",
+  "code": 200,
+  "data": []
+}
+```
+- 可能出现的错误：
