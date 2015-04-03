@@ -30,6 +30,7 @@
 ```
 
 - 可能出现的错误：
+
 ```
 {
   "msg": "user not existed", //查询的用户不存在
@@ -54,7 +55,7 @@
   "msg": "success",
   "code": 200,
   "data": {
-    "username": "raidyue4"
+    "username": "raidyue4"   //添加成功以后返回添加的用户名
   }
 }
 ```
@@ -95,7 +96,7 @@
   "msg": "success",
   "code": 200,
   "data": {
-    "username": "raidyue"
+    "username": "raidyue"  //更新成功以后返回更新的用户名
   }
 }
 ```
@@ -295,4 +296,3 @@
   "data": []
 }
 ```
-- 可能出现的错误：
