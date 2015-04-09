@@ -7,13 +7,7 @@
 - [停车场当前空闲车位数量](#停车场当前空闲车位数量)
 
 
-# parkinglot api
-
-标签（空格分隔）： wiki parkinglot
-
----
-
-Parkinglot API
+# Parkinglot API
 
 # 获取用户信息
 - GET 请求：(http://xxx.xxx.xxx.xxx:port/api/user/info/[username])
