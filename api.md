@@ -4,11 +4,19 @@
 - [根据用户名获取订单](#根据用户名获取订单)
 - [添加订单](#添加订单)
 - [获取停车场列表](#获取停车场列表)
+- [停车场当前空闲车位数量](#停车场当前空闲车位数量)
 
 
+# parkinglot api
+
+标签（空格分隔）： wiki parkinglot
+
+---
+
+Parkinglot API
 
 # 获取用户信息
-- GET 请求：[http://xxx.xxx.xxx.xxx:port/api/user/info/'username']
+- GET 请求：(http://xxx.xxx.xxx.xxx:port/api/user/info/[username])
 - 参数：
     - username:用户名
 - 注意：
@@ -30,7 +38,6 @@
 ```
 
 - 可能出现的错误：
-
 ```
 {
   "msg": "user not existed", //查询的用户不存在
@@ -40,7 +47,7 @@
 ```
 
 # 添加用户
-- POST 请求: [http://xxx.xxx.xxx.xxx:port/api/user/new]
+- POST 请求: (http://xxx.xxx.xxx.xxx:port/api/user/new)
 - 参数：
     - username:用户名
     - password:密码
@@ -55,7 +62,7 @@
   "msg": "success",
   "code": 200,
   "data": {
-    "username": "raidyue4"   //添加成功以后返回添加的用户名
+    "username": "raidyue4"
   }
 }
 ```
@@ -81,7 +88,7 @@
 ```
 
 # 更新用户信息
-- POST 请求: [http://xxx.xxx.xxx.xxx:port/api/user/modification]
+- POST 请求: (http://xxx.xxx.xxx.xxx:port/api/user/modification)
 - 参数：
     - username:用户名
     - password:密码
@@ -96,13 +103,12 @@
   "msg": "success",
   "code": 200,
   "data": {
-    "username": "raidyue"  //更新成功以后返回更新的用户名
+    "username": "raidyue"
   }
 }
 ```
 
 - 可能出现的错误：
-
 ```
 //该用户不存在
 {
@@ -121,8 +127,8 @@
 }
 ```
 
-# 根据用户名获取订单
-- GET 请求: [http://xxx.xxx.xxx.xxx:port/api/user/order/'username'/'status']
+# 根据用户用户名获取用户订单
+- GET 请求: (http://xxx.xxx.xxx.xxx:port/api/user/order/[username]/[status])
 - 参数：
     - username:用户名
     - status:订单状态 0=预定订单 1=停车中 2=订单结束（停车离开） 3=失效（超时） 4=全部订单
@@ -160,7 +166,6 @@
 ```
 
 - 可能出现的错误：
-
 ```
 //该用户不存在
 {
@@ -180,8 +185,47 @@
 ```
 
 
+# 获取停车场列表
+- GET 请求: (http://xxx.xxx.xxx.xxx:port/api/parkinglots)
+- 参数：
+- 注意：
+- 返回json，结果如下：
+
+```
+{
+  "msg": "success",
+  "code": 200,
+  "data": [
+    {
+      "city": "hn",
+      "charge": 2,
+      "name": "parkinglot1",
+      "address": "cd"
+    },
+    {
+      "city": "beijing",
+      "charge": 1,
+      "name": "parkinglot2",
+      "address": "beijing"
+    }
+  ]
+}
+```
+
+```
+//没有停车场
+{
+  "msg": "success",
+  "code": 200,
+  "data": []
+}
+```
+
+- 可能出现的错误：
+
+
 # 添加订单
-- POST 请求: [http://xxx.xxx.xxx.xxx:port/api/order/new]
+- POST 请求: (http://xxx.xxx.xxx.xxx:port/api/order/new)
 - 参数：
     - username:用户名
     - parkinglot_id:停车场id
@@ -261,38 +305,31 @@
 }
 ```
 
-# 获取停车场列表
-- GET 请求: [http://xxx.xxx.xxx.xxx:port/api/parkinglots]
+# 停车场当前空闲车位数量
+- POST 请求: (http://xxx.xxx.xxx.xxx:port/api/parkinglot/free_lot/[parkinglot_id])
 - 参数：
-- 注意：
+    - parkinglot_id:停车场id
 - 返回json，结果如下：
 
 ```
 {
   "msg": "success",
   "code": 200,
-  "data": [
-    {
-      "city": "hn",
-      "charge": 2,
-      "name": "parkinglot1",
-      "address": "cd"
-    },
-    {
-      "city": "beijing",
-      "charge": 1,
-      "name": "parkinglot2",
-      "address": "beijing"
-    }
-  ]
+  "data": {
+    "free_lot": 2,  //当前空闲车位数量
+    "parkinglot": "1" //停车场id
+  }
 }
 ```
 
+- 可能出现的错误：
+
 ```
-//没有停车场
+//停车场不存在
 {
-  "msg": "success",
-  "code": 200,
-  "data": []
+  "msg": "parkinglot not exist",
+  "code": 404,
+  "data": ""
 }
 ```
+
