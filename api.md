@@ -21,7 +21,7 @@
 ```
 {
   "msg": "success",   //当前状态信息，请求成功
-  "code": 200,        //状态码，请求成功    
+  "code": 0,        //状态码，请求成功    
   "data": {           //返回内容
     "username": "raidyue",   //查询用户名
     "over": 51,              // 账户余额
@@ -54,7 +54,7 @@
 ```
 {
   "msg": "success",
-  "code": 200,
+  "code": 0,
   "data": {
     "username": "raidyue4"
   }
@@ -95,7 +95,7 @@
 ```
 {
   "msg": "success",
-  "code": 200,
+  "code": 0,
   "data": {
     "username": "raidyue"
   }
@@ -134,7 +134,7 @@
 ```
 {
   "msg": "success",
-  "code": 200,
+  "code": 0,
   "data": [
     {
       "status": 2,
@@ -154,7 +154,7 @@
 //没有订单
 {
   "msg": "success",
-  "code": 200,
+  "code": 0,
   "data": []
 }
 ```
@@ -188,7 +188,7 @@
 ```
 {
   "msg": "success",
-  "code": 200,
+  "code": 0,
   "data": [
     {
       "city": "hn",
@@ -210,7 +210,7 @@
 //没有停车场
 {
   "msg": "success",
-  "code": 200,
+  "code": 0,
   "data": []
 }
 ```
@@ -230,7 +230,7 @@
 ```
 {
   "msg": "success",
-  "code": 200,
+  "code": 0,
   "data": {
     "status": 0,
     "order_time": "2015-04-02 06:50:04",
@@ -308,7 +308,7 @@
 ```
 {
   "msg": "success",
-  "code": 200,
+  "code": 0,
   "data": {
     "free_lot": 2,  //当前空闲车位数量
     "parkinglot": "1" //停车场id
