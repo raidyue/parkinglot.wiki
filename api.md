@@ -23,6 +23,7 @@
   "msg": "success",   //当前状态信息，请求成功
   "code": 0,        //状态码，请求成功    
   "data": {           //返回内容
+    "user_id":1,         //
     "username": "raidyue",   //查询用户名
     "over": 51,              // 账户余额
     "password": "123",       // 密码（还未做加密处理）
@@ -56,6 +57,7 @@
   "msg": "success",
   "code": 0,
   "data": {
+    "user_id":1,
     "username": "raidyue4"
   }
 }
@@ -97,6 +99,7 @@
   "msg": "success",
   "code": 0,
   "data": {
+    "user_id":1,
     "username": "raidyue"
   }
 }
@@ -137,6 +140,8 @@
   "code": 0,
   "data": [
     {
+      "order_id":1,
+      "user_id":1,
       "status": 2,
       "order_time": "2015-03-28 10:53:51",
       "start_time": "2015-03-28 10:53:58",
@@ -191,12 +196,14 @@
   "code": 0,
   "data": [
     {
+      "p_id":1,
       "city": "hn",
       "charge": 2,
       "name": "parkinglot1",
       "address": "cd"
     },
     {
+      "p_id":2,
       "city": "beijing",
       "charge": 1,
       "name": "parkinglot2",
@@ -232,6 +239,8 @@
   "msg": "success",
   "code": 0,
   "data": {
+    "order_id":1,
+    "user_id":1,
     "status": 0,
     "order_time": "2015-04-02 06:50:04",
     "start_time": "0000-00-00 00:00:00",
@@ -257,7 +266,7 @@
 ```
 //存在未确认的订单（短时间内不能重复提交订单）
 {
-  "msg": "have uncomfirmed order",
+  "msg": "have unfinished order",
   "code": 408,
   "data": ""
 }
@@ -310,8 +319,8 @@
   "msg": "success",
   "code": 0,
   "data": {
+    "p_id":1,   //停车场id
     "free_lot": 2,  //当前空闲车位数量
-    "parkinglot": "1" //停车场id
   }
 }
 ```
