@@ -7,7 +7,7 @@
 - [停车场当前空闲车位数量](#停车场当前空闲车位数量)
 
 
-# Parkinglot API
+Parkinglot API
 
 # 获取用户信息
 - GET 请求：(http://xxx.xxx.xxx.xxx:port/api/user/info/[username])
@@ -309,9 +309,9 @@
 ```
 
 # 停车场当前空闲车位数量
-- POST 请求: (http://xxx.xxx.xxx.xxx:port/api/parkinglot/free_lot/[parkinglot_id])
+- POST 请求: (http://xxx.xxx.xxx.xxx:port/api/parkinglot/free_lot/[p_name])
 - 参数：
-    - parkinglot_id:停车场id
+    - p_name:停车场名
 - 返回json，结果如下：
 
 ```
@@ -321,6 +321,7 @@
   "data": {
     "p_id":1,   //停车场id
     "free": 2,  //当前空闲车位数量
+    "p_name":"parkinglot1" 
   }
 }
 ```
